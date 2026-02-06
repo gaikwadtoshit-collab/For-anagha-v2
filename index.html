@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Anagha 💗</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+        .box {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+        h1 { color: #ff4d6d; }
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        .yes { background: #ff4d6d; color: white; }
+        .no { background: #eee; color: #777; position: relative; }
+    </style>
+</head>
+<body>
+
+<div class="box" id="content">
+    <h1>Anagha 💖</h1>
+    <h2 id="question">Will you be mine?</h2>
+    <div class="btn-container">
+        <button class="yes" onclick="yesClicked()">Yes</button>
+        <button class="no" id="noBtn" onmouseover="moveButton()">No</button>
+    </div>
+</div>
+
+<script>
+    function moveButton() {
+        const noBtn = document.getElementById('noBtn');
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.position = "fixed";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    function yesClicked() {
+        confetti({
+            particleCount: 150,
+            spread: 70,
+            origin: { y: 0.6 }
+        });
+        document.getElementById('content').innerHTML = `
+            <h1>YAYYY! 💖</h1>
+            <h2>Best decision ever, Anagha! 😍</h2>
+        `;
+    }
+</script>
+</body>
+</html>
